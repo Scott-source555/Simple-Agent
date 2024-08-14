@@ -7,7 +7,7 @@ from utils.pubsub import PubSub
 def run(ps: PubSub, args: Any):
     if not args:
         return "Error running send_message_to_user: No message provided."
-    ps.publish("new_agent_message", args["content"])
+    ps.publish("new_agent_message", args.get("content"))
     return "Message sent to user."
 
 
